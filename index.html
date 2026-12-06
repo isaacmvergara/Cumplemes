@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para ti ♥</title>
+<style>
+  :root{
+    --bg:#fbf6f1; --ink:#3a2a2e; --soft:#8a7176; --rose:#c2465f; --rose-l:#f3d5da;
+    --card:#fff; --gold:#c9a27a;
+    --serif: "Georgia","Times New Roman",serif;
+    --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:var(--serif);font-weight:normal}
+  section{min-height:100svh;padding:72px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+  .wrap{width:100%;max-width:560px}
+  .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--rose);margin-bottom:14px}
+  h2{font-size:clamp(1.9rem,7vw,2.6rem);line-height:1.15;margin-bottom:14px}
+  p.lead{color:var(--soft);font-size:1.02rem}
+  .btn{font:inherit;border:0;border-radius:999px;padding:14px 30px;background:var(--rose);color:#fff;font-size:1rem;cursor:pointer;box-shadow:0 8px 22px -8px rgba(194,70,95,.6);transition:transform .15s}
+  .btn:active{transform:scale(.96)}
+  .btn.ghost{background:transparent;color:var(--rose);box-shadow:inset 0 0 0 1.5px var(--rose)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+  .rv.in{opacity:1;transform:none}
+
+  /* ---------- LOCK ---------- */
+  #lock{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 30%,#fff 0%,var(--bg) 70%);transition:opacity 1s,visibility 1s}
+  #lock.gone{opacity:0;visibility:hidden}
+  .lock-heart{font-size:64px;animation:beat 1.4s infinite;margin-bottom:18px}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+  .shake{animation:shake .4s}
+  @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+  /* ---------- HERO ---------- */
+  #hero h1{font-size:clamp(2.6rem,11vw,4.2rem);line-height:1.05;margin-bottom:18px}
+  #hero h1 em{color:var(--rose);font-style:italic}
+  .scroll-cue{position:absolute;bottom:28px;font-size:.8rem;color:var(--soft);animation:float 2s infinite}
+  @keyframes float{50%{transform:translateY(6px)}}
+
+  /* ---------- COUNTER ---------- */
+  .counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 10px;width:100%}
+  .counter div{background:var(--card);border-radius:16px;padding:16px 4px;box-shadow:0 6px 20px -12px rgba(58,42,46,.35)}
+  .counter b{display:block;font-family:var(--serif);font-size:clamp(1.6rem,7vw,2.3rem);font-weight:normal;color:var(--rose);font-variant-numeric:tabular-nums}
+  .counter span{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+  .sub-counter{margin-top:16px;font-size:.92rem;color:var(--soft)}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative;width:100%;margin-top:30px;text-align:left}
+  .timeline::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(var(--rose-l),var(--rose),var(--rose-l))}
+  .tl-item{position:relative;padding-left:44px;margin-bottom:46px}
+  .tl-item::before{content:"♥";position:absolute;left:4px;top:0;width:22px;height:22px;border-radius:50%;background:var(--bg);color:var(--rose);font-size:15px;display:grid;place-items:center}
+  .tl-date{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+  .tl-item h3{font-size:1.4rem;margin:2px 0 8px}
+  .tl-item p{color:var(--soft)}
+  .tl-item .ph{margin-top:14px;border-radius:14px}
+  .tl-item .ph img{height:auto}
+  .tl-item .ph.missing{aspect-ratio:4/3}
+
+  /* photos + placeholders */
+  .ph{width:100%;overflow:hidden;background:var(--rose-l);position:relative}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph.missing{background:repeating-linear-gradient(45deg,#f6e3e6 0 12px,#f1d9dd 12px 24px);display:grid;place-items:center}
+  .ph.missing::after{content:"📷 " attr(data-name);font-size:.78rem;color:var(--soft);padding:8px;text-align:center}
+
+  /* ---------- POLAROIDS ---------- */
+  .polaroids{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;width:100%;margin-top:30px}
+  .pol{perspective:900px;cursor:pointer}
+  .pol-in{position:relative;width:100%;aspect-ratio:3/3.7;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+  .pol.flip .pol-in{transform:rotateY(180deg)}
+  .pol-f,.pol-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;padding:9px 9px 34px;box-shadow:0 10px 24px -12px rgba(58,42,46,.45);border-radius:3px}
+  .pol-f .ph{height:100%}
+  .pol-f small{position:absolute;bottom:8px;left:0;right:0;font-family:var(--serif);font-style:italic;font-size:.85rem;color:var(--soft)}
+  .pol-b{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;padding:16px;font-family:var(--serif);font-size:.95rem;line-height:1.45;color:var(--ink);background:#fffaf5}
+  .pol:nth-child(odd){transform:rotate(-2deg)} .pol:nth-child(even){transform:rotate(2.2deg)}
+  .tap-tip{font-size:.8rem;color:var(--soft);margin-top:18px}
+
+  /* ---------- ENVELOPES ---------- */
+  .envs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;width:100%;margin-top:30px}
+  .env{background:#fff;border-radius:12px;aspect-ratio:4/3;position:relative;cursor:pointer;box-shadow:0 10px 24px -14px rgba(58,42,46,.5);display:flex;align-items:flex-end;justify-content:center;padding:12px;overflow:hidden;transition:transform .2s}
+  .env:active{transform:scale(.97)}
+  .env::before{content:"";position:absolute;top:0;left:0;right:0;height:60%;background:var(--rose-l);clip-path:polygon(0 0,100% 0,50% 100%)}
+  .env .seal{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .env span{position:relative;font-size:.82rem;line-height:1.3;color:var(--ink)}
+  .env.read{opacity:.55}
+
+  /* modal */
+  .modal{position:fixed;inset:0;z-index:40;background:rgba(58,42,46,.45);display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;visibility:hidden;transition:.35s;backdrop-filter:blur(3px)}
+  .modal.open{opacity:1;visibility:visible}
+  .letter{background:#fffaf5;max-width:440px;width:100%;border-radius:6px;padding:34px 28px 28px;text-align:left;box-shadow:0 20px 50px -10px rgba(0,0,0,.35);transform:translateY(40px) scale(.95);transition:.45s cubic-bezier(.3,1.4,.5,1);max-height:85svh;overflow:auto}
+  .modal.open .letter{transform:none}
+  .letter h3{font-size:1.35rem;color:var(--rose);margin-bottom:14px}
+  .letter p{font-family:var(--serif);font-size:1.05rem;line-height:1.7;white-space:pre-line}
+  .letter .sign{text-align:right;margin-top:18px;font-style:italic;color:var(--soft)}
+  .letter .btn{margin-top:22px;display:block;margin-left:auto;margin-right:auto}
+
+  /* ---------- SCRATCH ---------- */
+  .scratch{position:relative;width:100%;border-radius:18px;overflow:hidden;margin-top:26px;box-shadow:0 14px 34px -16px rgba(58,42,46,.55);background:var(--rose-l)}
+  .scratch .ph img{height:auto}
+  .scratch .ph.missing{aspect-ratio:4/3}
+  .scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .8s}
+  .scratch canvas.clear{opacity:0;pointer-events:none}
+  .reveal-msg{opacity:0;transform:translateY(10px);transition:opacity 1s .3s,transform 1s .3s;margin-top:24px}
+  .reveal-msg.show{opacity:1;transform:none}
+  .reveal-msg h3{font-size:1.7rem;color:var(--rose)}
+
+  /* hearts */
+  .fh{position:fixed;pointer-events:none;z-index:60;animation:rise 1.6s ease-out forwards;color:var(--rose)}
+  @keyframes rise{to{transform:translate(var(--dx),-140px) scale(.4) rotate(var(--r));opacity:0}}
+  .rain{position:fixed;top:-30px;pointer-events:none;z-index:60;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110svh) rotate(360deg)}}
+
+  /* music */
+  #music{position:fixed;right:16px;bottom:16px;z-index:35;width:46px;height:46px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 18px -6px rgba(0,0,0,.3);font-size:20px;cursor:pointer;display:none}
+  #music.on{animation:beat 1.4s infinite}
+
+  footer{padding:40px 20px 60px;text-align:center;color:var(--soft);font-size:.85rem}
+</style>
+</head>
+<body>
+
+<script>
+/* =====================================================================
+   ✏️  EDITA AQUÍ  — todo lo personal está en este bloque
+   Las fotos van en la carpeta "fotos/" con el nombre que pongas aquí.
+   ===================================================================== */
+const CONFIG = {
+  ella: "mi amor",          // cómo la llamas (aparece en el saludo)
+  yo:   "Tu novio",         // tu firma en las cartas
+  inicio: "2026-06-06T00:00:00",   // día que empezaron
+  conocimos: "2025-12-03T00:00:00", // aprox. cuándo se conocieron (para el 2º contador)
+
+  // Pantalla de entrada
+  entrada: {
+    titulo: "Feliz 6 meses, mi amor",
+    boton: "Abrir"
+  },
+
+  musica: "",   // opcional: "cancion.mp3" (pon el archivo junto a index.html)
+
+  timeline: [
+    { fecha:"3 de diciembre, 2025", titulo:"Donde todo empezó",
+      texto:"Éramos compañeros de trabajo. Yo todavía no sabía que ibas a ser la persona más importante de mi vida.",
+      foto:"trabajo1.jpg" },
+    { fecha:"Esos meses", titulo:"De compañeros a algo más",
+      texto:"Las conversaciones en los breaks, las pendejadas que solo entendíamos nosotros, las ganas de que llegara el siguiente turno…",
+      foto:"trabajo2.jpg" },
+    { fecha:"6 de junio, 2026", titulo:"El día que lo hicimos oficial",
+      texto:"",
+      foto:"inicio.jpg" },
+    { fecha:"6 de diciembre, 2026", titulo:"Seis meses",
+      texto:"Y aquí estamos. Medio año contigo, y lo que más quiero es todo lo que viene.",
+      foto:"hoy.jpg" }
+  ],
+
+  // Polaroids: toca para voltear. Pon aquí las fotos del trabajo y otras.
+  polaroids: [
+    { foto:"trabajo3.jpg",  pie:"En el trabajo", atras:"Cuando nos tocaba disimular jajaja" },
+    { foto:"estadio.jpg",   pie:"Nosotros",      atras:"En el concierto del ousiii" },
+    { foto:"ojos.jpg",      pie:"Tú",            atras:"Tus ojos preciosos." },
+    { foto:"saliditas.jpg", pie:"Saliditas",     atras:"Cuando fuimos al museo en el Casco y hacía muchísimo calor" },
+    { foto:"manos.jpg",     pie:"De la mano",    atras:"Cuando cumplimos 5 meses" },
+    { foto:"copiloto.jpg",  pie:"Siempre",       atras:"Cuando íbamos juntos al trabajo." }
+  ],
+
+  cartas: [
+    { sobre:"Ábreme primero", titulo:"Feliz 6 meses",
+      texto:"Gracias por estos seis meses. Por tu paciencia, por tu risa y por hacerme feliz." },
+    { sobre:"Cuando me extrañes", titulo:"Estoy contigo",
+      texto:"Si estás leyendo esto es porque me extrañas, y la verdad yo también te extraño.\n\nNo importa dónde estés o si hoy no nos podemos ver, quiero que sepas que te amo." },
+    { sobre:"Cuando tengas un mal día", titulo:"Respira",
+      texto:"Eres más fuerte de lo que crees y no tienes que poder con todo tú sola.\n\nPara eso estoy yo. Llámame, aunque sea para quejarte. Me encanta escucharte." },
+    { sobre:"Lo que me gusta de ti", titulo:"Una lista corta",
+      texto:"• Tus ojos\n• Cómo te ves cuando te arreglas, y cuando no\n• Tus caras cuando algo no te gusta\n• Que contigo puedo ser yo mismo\n• Que me cuidas\n• Lo comprensiva que eres\n\nY mucho más." }
+  ],
+
+  // Imagen sorpresa: ella la raspa con el dedo para descubrirla
+  sorpresa: {
+    foto: "especial.jpg",
+    mensaje: "¿Te acuerdas de esta foto? jajaja",
+    cierre: "Gracias por estos 6 meses. Por muchos más contigo. Te amo."
+  }
+};
+</script>
+
+<!-- LOCK -->
+<section id="lock">
+  <div class="wrap">
+    <div class="lock-heart">💌</div>
+    <div class="eyebrow">Para ti ♥</div>
+    <h2 id="lockQ" style="margin-bottom:28px"></h2>
+    <button class="btn" id="lockBtn"></button>
+  </div>
+</section>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap">
+    <div class="eyebrow rv">6 · 12 · 2026</div>
+    <h1 class="rv">Seis meses<br>contigo, <em id="heroName"></em></h1>
+    <p class="lead rv">Hice esto para ti. Ve bajando despacio.</p>
+  </div>
+  <div class="scroll-cue">desliza ↓</div>
+</section>
+
+<!-- COUNTER -->
+<section id="counter">
+  <div class="wrap">
+    <div class="eyebrow rv">Oficiales desde el 6 de junio</div>
+    <h2 class="rv">Llevamos…</h2>
+    <div class="counter rv">
+      <div><b id="cD">0</b><span>días</span></div>
+      <div><b id="cH">0</b><span>horas</span></div>
+      <div><b id="cM">0</b><span>min</span></div>
+      <div><b id="cS">0</b><span>seg</span></div>
+    </div>
+    <p class="sub-counter rv" id="cKnow"></p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="historia">
+  <div class="wrap">
+    <div class="eyebrow rv">Nuestra historia</div>
+    <h2 class="rv">De compañeros<br>a nosotros</h2>
+    <div class="timeline" id="tl"></div>
+  </div>
+</section>
+
+<!-- POLAROIDS -->
+<section id="fotos">
+  <div class="wrap">
+    <div class="eyebrow rv">Momentos</div>
+    <h2 class="rv">Nuestras fotos</h2>
+    <p class="lead rv">Toca cada foto para darle la vuelta.</p>
+    <div class="polaroids" id="pols"></div>
+  </div>
+</section>
+
+<!-- ENVELOPES -->
+<section id="cartas">
+  <div class="wrap">
+    <div class="eyebrow rv">Cartas</div>
+    <h2 class="rv">Para abrir cuando…</h2>
+    <p class="lead rv">Ábrelas hoy o guárdalas para cuando las necesites.</p>
+    <div class="envs" id="envs"></div>
+  </div>
+</section>
+
+<!-- SCRATCH -->
+<section id="sorpresa">
+  <div class="wrap">
+    <div class="eyebrow rv">Una sorpresa</div>
+    <h2 class="rv">Descúbrela</h2>
+    <p class="lead rv">Pasa el dedo por encima para raspar.</p>
+    <div class="scratch rv" id="scratch">
+      <div id="scratchImg"></div>
+      <canvas id="scratchCv"></canvas>
+    </div>
+    <div class="reveal-msg" id="revealMsg"><h3 id="revealTxt"></h3><p class="lead" id="revealCierre" style="margin-top:14px"></p></div>
+  </div>
+</section>
+
+<footer>Hecho con ♥ para ti</footer>
+
+<!-- modal -->
+<div class="modal" id="modal">
+  <div class="letter">
+    <h3 id="mT"></h3>
+    <p id="mP"></p>
+    <div class="sign" id="mS"></div>
+    <button class="btn" id="mClose">Cerrar</button>
+  </div>
+</div>
+
+<button id="music" aria-label="Música">♪</button>
+<audio id="audio" loop></audio>
+
+<script>
+const $ = s => document.querySelector(s);
+const C = CONFIG;
+
+/* photo with placeholder fallback */
+function photo(name, cls=""){
+  const label = "fotos/" + name;
+  return `<div class="ph ${cls}" data-name="${label}"><img src="fotos/${name}" alt="" loading="lazy"
+    onerror="this.parentNode.classList.add('missing');this.remove()"></div>`;
+}
+
+/* ---------- LOCK ---------- */
+$("#lockQ").textContent = C.entrada.titulo;
+$("#lockBtn").textContent = C.entrada.boton;
+function openGift(){
+  $("#lock").classList.add("gone");
+  document.body.style.overflow = "";
+  burst(innerWidth/2, innerHeight/2, 24);
+  startMusic();
+  setTimeout(()=>$("#lock").remove(), 1200);
+}
+document.body.style.overflow = "hidden";
+$("#lockBtn").onclick = openGift;
+
+/* ---------- HERO ---------- */
+$("#heroName").textContent = C.ella;
+
+/* ---------- COUNTER ---------- */
+const start = new Date(C.inicio), met = new Date(C.conocimos);
+function tick(){
+  let s = Math.max(0, Math.floor((Date.now() - start) / 1000));
+  $("#cD").textContent = Math.floor(s/86400); s %= 86400;
+  $("#cH").textContent = Math.floor(s/3600);  s %= 3600;
+  $("#cM").textContent = Math.floor(s/60);
+  $("#cS").textContent = s % 60;
+}
+tick(); setInterval(tick, 1000);
+$("#cKnow").innerHTML = `…y nos conocemos desde hace aproximadamente <b>366</b> días.`;
+
+/* ---------- TIMELINE ---------- */
+$("#tl").innerHTML = C.timeline.map(t => `
+  <div class="tl-item rv">
+    <div class="tl-date">${t.fecha}</div>
+    <h3>${t.titulo}</h3>
+    ${t.texto ? `<p>${t.texto}</p>` : ""}
+    ${t.foto ? photo(t.foto) : ""}
+  </div>`).join("");
+
+/* ---------- POLAROIDS ---------- */
+$("#pols").innerHTML = C.polaroids.map(p => `
+  <div class="pol rv"><div class="pol-in">
+    <div class="pol-f">${photo(p.foto)}<small>${p.pie}</small></div>
+    <div class="pol-b">${p.atras}</div>
+  </div></div>`).join("");
+document.querySelectorAll(".pol").forEach(el => el.onclick = () => el.classList.toggle("flip"));
+
+/* ---------- ENVELOPES ---------- */
+$("#envs").innerHTML = C.cartas.map((c,i) => `
+  <div class="env rv" data-i="${i}"><div class="seal">♥</div><span>${c.sobre}</span></div>`).join("");
+document.querySelectorAll(".env").forEach(el => el.onclick = () => {
+  const c = C.cartas[el.dataset.i];
+  $("#mT").textContent = c.titulo; $("#mP").textContent = c.texto; $("#mS").textContent = "— " + C.yo;
+  $("#modal").classList.add("open"); el.classList.add("read");
+});
+$("#mClose").onclick = () => $("#modal").classList.remove("open");
+$("#modal").onclick = e => { if(e.target.id === "modal") $("#modal").classList.remove("open"); };
+
+/* ---------- SCRATCH ---------- */
+$("#scratchImg").innerHTML = photo(C.sorpresa.foto);
+$("#revealTxt").textContent = C.sorpresa.mensaje;
+$("#revealCierre").textContent = C.sorpresa.cierre;
+const cv = $("#scratchCv"), cx = cv.getContext("2d");
+let scratchDone = false, scratching = false, lastPt = null, moves = 0;
+function paintCover(){
+  if(scratchDone) return;
+  const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  if(!r.width || !r.height) return;
+  cv.width = r.width * d; cv.height = r.height * d;
+  cx.setTransform(d,0,0,d,0,0);
+  const g = cx.createLinearGradient(0,0,r.width,r.height);
+  g.addColorStop(0,"#d6687e"); g.addColorStop(1,"#b83c56");
+  cx.globalCompositeOperation = "source-over";
+  cx.fillStyle = g; cx.fillRect(0,0,r.width,r.height);
+  cx.fillStyle = "rgba(255,255,255,.12)";
+  for(let i=0;i<40;i++){ cx.font = (14+Math.random()*16)+"px serif"; cx.fillText("♥", Math.random()*r.width, Math.random()*r.height); }
+  cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "middle";
+  cx.font = "italic 22px Georgia, serif"; cx.fillText("Raspa aquí", r.width/2, r.height/2 - 12);
+  cx.font = "28px serif"; cx.fillText("♥", r.width/2, r.height/2 + 22);
+}
+function pt(e){ const r = cv.getBoundingClientRect(); return {x:e.clientX - r.left, y:e.clientY - r.top}; }
+function scratchAt(p){
+  cx.globalCompositeOperation = "destination-out";
+  cx.lineWidth = 44; cx.lineCap = "round"; cx.lineJoin = "round";
+  cx.beginPath(); cx.moveTo((lastPt||p).x, (lastPt||p).y); cx.lineTo(p.x, p.y); cx.stroke();
+  lastPt = p;
+  if(++moves % 12 === 0) checkCleared();
+}
+function checkCleared(){
+  const data = cx.getImageData(0,0,cv.width,cv.height).data;
+  let clear = 0, total = 0;
+  for(let i=3;i<data.length;i+=4*16){ total++; if(data[i] === 0) clear++; }
+  if(clear/total > .55) revealAll();
+}
+function revealAll(){
+  if(scratchDone) return; scratchDone = true;
+  cv.classList.add("clear"); $("#revealMsg").classList.add("show");
+  rain(60);
+}
+cv.addEventListener("pointerdown", e => { scratching = true; lastPt = null; cv.setPointerCapture(e.pointerId); scratchAt(pt(e)); });
+cv.addEventListener("pointermove", e => { if(scratching) scratchAt(pt(e)); });
+["pointerup","pointercancel"].forEach(t => cv.addEventListener(t, () => { scratching = false; lastPt = null; checkCleared(); }));
+const scratchImg = $("#scratchImg img");
+if(scratchImg && !scratchImg.complete) scratchImg.addEventListener("load", paintCover);
+new ResizeObserver(paintCover).observe($("#scratch"));
+paintCover();
+
+/* ---------- HEARTS ---------- */
+const H = ["♥","❤","💕","💗"];
+function burst(x, y, n=6){
+  for(let i=0;i<n;i++){
+    const h = document.createElement("div"); h.className = "fh";
+    h.textContent = H[Math.random()*H.length|0];
+    h.style.left = x + "px"; h.style.top = y + "px"; h.style.fontSize = 14 + Math.random()*18 + "px";
+    h.style.setProperty("--dx", (Math.random()*120-60) + "px");
+    h.style.setProperty("--r", (Math.random()*80-40) + "deg");
+    document.body.appendChild(h); setTimeout(()=>h.remove(), 1600);
+  }
+}
+function rain(n){
+  for(let i=0;i<n;i++){
+    const h = document.createElement("div"); h.className = "rain";
+    h.textContent = H[Math.random()*H.length|0];
+    h.style.left = Math.random()*100 + "vw"; h.style.fontSize = 14 + Math.random()*22 + "px";
+    h.style.animationDuration = 2.5 + Math.random()*3 + "s"; h.style.animationDelay = Math.random()*2 + "s";
+    h.style.color = Math.random() > .5 ? "#c2465f" : "#e88a9c";
+    document.body.appendChild(h); setTimeout(()=>h.remove(), 8000);
+  }
+}
+document.addEventListener("click", e => {
+  if(e.target.closest("button,.pol,.env,.scratch,input,.letter")) return;
+  burst(e.clientX, e.clientY, 5);
+});
+
+/* ---------- REVEAL ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.15});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+/* ---------- MUSIC ---------- */
+function startMusic(){
+  if(!C.musica) return;
+  const a = $("#audio"), b = $("#music");
+  a.src = C.musica; b.style.display = "block";
+  a.play().then(()=>b.classList.add("on")).catch(()=>{});
+  b.onclick = () => { if(a.paused){ a.play(); b.classList.add("on"); } else { a.pause(); b.classList.remove("on"); } };
+}
+</script>
+</body>
+</html>
